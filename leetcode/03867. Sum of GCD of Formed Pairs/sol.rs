@@ -1,9 +1,9 @@
 impl Solution {
     pub fn gcd_sum(nums: Vec<i32>) -> i64 {
         let mut m = 0;
-        let mut v = vec![0; 0];
+        let mut v = Vec::with_capacity(nums.len());
         for num in nums {
-            m = std::cmp::max(m, num);
+            m = m.max(num);
             v.push(Self::gcd(num, m))
         }
         v.sort_unstable();
